@@ -1,0 +1,15 @@
+import { Injectable, NestMiddleware, UnauthorizedException } from '@nestjs/common';
+import { Request, Response, NextFunction } from 'express';
+
+@Injectable()
+export class ApiKeyMiddleware implements NestMiddleware {
+  use(req: Request, res: Response, next: NextFunction) {
+    const apiKey = req.headers["nott-api-key"];
+
+    if (apiKey !== "secrect-key-123") {
+      throw new UnauthorizedException("Invalid API key");
+    }
+
+    next();
+  }
+}
